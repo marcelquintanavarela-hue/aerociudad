@@ -1,0 +1,154 @@
+════════════════════════════════════════════════════════════════════════════
+  EMAIL PARA VALERIA: QUÉ NECESITAMOS DE TI
+════════════════════════════════════════════════════════════════════════════
+
+Asunto: ✅ Tu Landing Page está lista - Siguiente paso: INFO que NECESITAMOS
+
+---
+
+Hola Valeria,
+
+¡Excelente noticia! Ya tenemos tu landing page profesional lista.
+
+Ahora necesitamos que nos proporciones información de tu parte para conectar
+la automatización. Es decir: tus cuentas, números, contraseñas, datos de
+tarifas, etc.
+
+**IMPORTANTE:** Esto DEBE ser de tu lado (Valeria), no mío (Marcel).
+Porque cuando la solución esté lista, será TUYA, completamente independiente.
+
+═══════════════════════════════════════════════════════════════════════════
+
+📋 LISTA DE LO QUE NECESITAMOS (RESUMEN RÁPIDO):
+
+CUENTAS GOOGLE:
+□ Tu email Gmail: _______________________________
+□ Tu contraseña Gmail
+□ ¿Tienes verificación de 2 pasos? SÍ / NO
+
+WHATSAPP & EMAIL:
+□ Tu número WhatsApp (+56 9 8666 1570 8 ¿ESTÁ BIEN?)
+□ Tu email para respuestas automáticas (aerociudad3100@gmail.com ¿ESTÁ BIEN?)
+□ ¿Tienes Meta Business? SÍ / NO
+
+REDES SOCIALES:
+□ Instagram: @dyvtour ¿CORRECTO? + contraseña
+□ Facebook (si tienes) + contraseña
+□ TikTok (si tienes) + contraseña
+
+TARIFAS Y SERVICIOS:
+□ Logo empresa (PNG/JPG)
+□ Fotos/videos de tus tours
+□ Tabla de precios:
+   - Transfer: $______
+   - Montaña: $______
+   - Viñedos: $______
+   - Otros: $______
+□ 3-5 testimonios de clientes
+
+PERMISOS:
+□ ¿Compartes tu Google Drive conmigo? SÍ / NO
+□ ¿Autorizo crear Google Forms? SÍ / NO
+□ ¿Autorizo crear Google Apps Script? SÍ / NO
+
+═══════════════════════════════════════════════════════════════════════════
+
+⚠️ SEGURIDAD - MUY IMPORTANTE:
+
+NO envíes contraseñas por:
+❌ Email normal
+❌ WhatsApp público
+❌ Screenshots
+
+ENVÍALAS POR:
+✅ WhatsApp privado cifrado
+✅ Llamada telefónica
+✅ En persona
+✅ Google Drive compartido (privado)
+
+═══════════════════════════════════════════════════════════════════════════
+
+📅 PRÓXIMOS PASOS:
+
+1. Descarga el archivo: SETUP_VALERIA_CHECKLIST.md (archivo completo con todo)
+
+2. Llena la información (toma ~30 minutos)
+
+3. Envíame la información de forma SEGURA:
+   - WhatsApp: +56 9 [NÚMERO MARCEL]
+   - Email: [EMAIL MARCEL]
+   - Telegram: [TELEGRAM MARCEL]
+
+4. Una vez reciba info → Comienzo la automatización
+   - Semana 1-2: Conectar Google Sheets
+   - Semana 2-3: Google Apps Script (el "motor")
+   - Semana 3: Testing
+   - Semana 4: Go Live + Capacitación
+
+═══════════════════════════════════════════════════════════════════════════
+
+💡 PREGUNTAS FRECUENTES:
+
+P: ¿Cuánto tiempo toma?
+R: 3-4 semanas desde que nos das la información.
+
+P: ¿Cuánto cuesta?
+R: $0/mes aproximadamente. Solo APIs de Google + WhatsApp (varía por volumen).
+
+P: ¿Qué pasa si no tengo Instagram Business?
+R: Lo convertimos a Business sin problema.
+
+P: ¿Qué si no tengo Meta Business?
+R: Usamos Twilio para WhatsApp (también gratis, casi).
+
+P: ¿Qué datos vas a usar?
+R: Solo lo que compartas. Para tarifas, servicios, respuestas automáticas.
+
+P: ¿Es difícil de usar después?
+R: NO. Usas Google Sheets (lo que ya sabes) + WhatsApp/Email (lo que ya usas).
+
+═══════════════════════════════════════════════════════════════════════════
+
+✨ QUÉ OBTIENES:
+
+✅ Landing page profesional (live)
+✅ Respuestas WhatsApp automáticas 24/7
+✅ Emails automáticos con tarifas
+✅ Posts Instagram automáticos
+✅ Histórico de TODAS las consultas
+✅ Panel de control (Google Sheets)
+✅ Sin necesidad de programador
+✅ Bajo costo ($0-50/mes)
+
+═══════════════════════════════════════════════════════════════════════════
+
+📲 NECESITO QUE HAGAS AHORA:
+
+1. Lee este email
+2. Descarga SETUP_VALERIA_CHECKLIST.md
+3. Completa la información
+4. Envíame por WhatsApp (SEGURO)
+5. Espera confirmación
+
+ARCHIVO IMPORTANTE: SETUP_VALERIA_CHECKLIST.md
+(está en la carpeta /aerociudad que te pasé)
+
+═══════════════════════════════════════════════════════════════════════════
+
+¿TIENES DUDAS?
+
+Escribe a Marcel por:
+📱 WhatsApp: _______________________________
+📧 Email: _______________________________
+💬 Telegram: _______________________________
+
+─────────────────────────────────────────────────────────────────────────
+
+Saludos,
+Marcel (Developer) + Claude Code
+
+De: AEROCIUDAD Automation Project
+Fecha: 2024-05-02
+Status: ✅ Landing page completada → ⏳ Esperando tu información
+
+════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,36 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# API Keys (NEVER COMMIT)
+config.json
+credentials.json
+service-account.json
+
+# Node modules
+node_modules/
+package-lock.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Datos sensibles
+DATOS_VALERIA/
+*.pdf
+credenciales.txt
+
+# Build
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*

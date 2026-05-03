@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AEROCIUDAD - Transportes y Tours en Chile. Transfers aeropuerto, montaña, viñedos y más. Disponible 24/7">
+    <meta name="keywords" content="transfers, tours, transporte, chile, santiago, viajes">
+    <title>AEROCIUDAD - Transportes & Tours 24/7</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <!-- HEADER / NAVIGATION -->
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>✈️ AEROCIUDAD</h1>
+                <p class="tagline">De ciudad a cielo</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="#servicios">Servicios</a>
+                <a href="#testimonios">Testimonios</a>
+                <a href="#tarifas">Tarifas</a>
+                <a href="#contacto">Contacto</a>
+                <a href="https://wa.me/56986615708?text=Hola%20AEROCIUDAD%20quiero%20una%20cotización" class="btn-whatsapp" target="_blank">WhatsApp</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>De Ciudad a Cielo</h2>
+            <p>Transportes y Tours profesionales en Chile</p>
+            <p class="hero-subtitle">Disponible 24/7 • Conductores certificados • Vehículos modernos</p>
+            <a href="https://wa.me/56986615708?text=Hola%20AEROCIUDAD%20quiero%20una%20cotización" class="btn-primary" target="_blank">
+                🚕 Solicita tu transfer
+            </a>
+        </div>
+        <div class="hero-image">
+            <img src="https://via.placeholder.com/600x400/0066cc/ffffff?text=AEROCIUDAD+-+Transfers" alt="Transportes AEROCIUDAD">
+        </div>
+    </section>
+
+    <!-- SERVICIOS SECTION -->
+    <section id="servicios" class="servicios">
+        <div class="container">
+            <h2>Nuestros Servicios</h2>
+            <div class="servicios-grid" id="servicios-grid">
+                <!-- Generado dinámicamente desde config.json -->
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS SECTION -->
+    <section id="testimonios" class="testimonios">
+        <div class="container">
+            <h2>Lo que dicen nuestros clientes</h2>
+            <div class="testimonios-slider" id="testimonios-slider">
+                <!-- Generado dinámicamente desde Google Sheets -->
+            </div>
+        </div>
+    </section>
+
+    <!-- TARIFAS SECTION -->
+    <section id="tarifas" class="tarifas">
+        <div class="container">
+            <h2>Tarifas Aproximadas</h2>
+            <p class="tarifas-nota">* Precios varían según ruta, distancia y cantidad de personas</p>
+            <div class="tarifas-table" id="tarifas-table">
+                <!-- Generado dinámicamente desde Google Sheets -->
+            </div>
+            <div class="cta-tarifas">
+                <p>¿Necesitas una cotización exacta?</p>
+                <a href="https://wa.me/56986615708?text=Hola%20AEROCIUDAD%20quiero%20una%20cotización" class="btn-primary" target="_blank">
+                    Consulta por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA SECTION -->
+    <section id="galeria" class="galeria">
+        <div class="container">
+            <h2>Nuestros Viajes</h2>
+            <div class="galeria-grid">
+                <div class="galeria-item">
+                    <img src="https://via.placeholder.com/300x200/004da6/ffffff?text=Transfers" alt="Transfers aeropuerto">
+                    <h3>Transfers Aeropuerto</h3>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://via.placeholder.com/300x200/0066cc/ffffff?text=Montaña" alt="Tours montaña">
+                    <h3>Tours Montaña</h3>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://via.placeholder.com/300x200/0088ff/ffffff?text=Viñedos" alt="Tours viñedos">
+                    <h3>Tours Viñedos</h3>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://via.placeholder.com/300x200/00aaff/ffffff?text=Tours" alt="Tours especiales">
+                    <h3>Tours Especiales</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO SECTION -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Contáctanos</h2>
+            <div class="contacto-grid">
+                <div class="contacto-info">
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/56986615708" target="_blank">+56 9 8666 1570 8</a>
+                </div>
+                <div class="contacto-info">
+                    <h3>Email</h3>
+                    <a href="mailto:aerociudad3100@gmail.com">aerociudad3100@gmail.com</a>
+                </div>
+                <div class="contacto-info">
+                    <h3>Teléfono</h3>
+                    <p>+56 9 8666 1570 8</p>
+                </div>
+            </div>
+            <div class="contacto-form">
+                <h3>Solicita una cotización</h3>
+                <form id="contacto-form">
+                    <input type="text" placeholder="Tu nombre" required>
+                    <input type="email" placeholder="Tu email" required>
+                    <input type="tel" placeholder="Tu teléfono" required>
+                    <select required>
+                        <option value="">Selecciona un servicio</option>
+                        <option value="transfer">Transfer Aeropuerto</option>
+                        <option value="montana">Tour Montaña</option>
+                        <option value="vinedos">Tour Viñedos</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                    <textarea placeholder="Detalles de tu consulta" rows="4"></textarea>
+                    <button type="submit" class="btn-primary">Enviar consulta</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AEROCIUDAD - Transportes & Tours. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="https://instagram.com/dyvtour" target="_blank">Instagram</a>
+                <a href="https://wa.me/56986615708" target="_blank">WhatsApp</a>
+                <a href="mailto:aerociudad3100@gmail.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>
