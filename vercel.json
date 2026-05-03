@@ -1,9 +1,7 @@
 {
-  "projectName": "aerociudad",
   "buildCommand": "echo 'No build needed for static site'",
   "outputDirectory": ".",
-  "installCommand": "",
-  "framework": "html",
+  "framework": ".",
   "env": {
     "GOOGLE_SHEET_ID": "@google_sheet_id",
     "GOOGLE_API_KEY": "@google_api_key"
