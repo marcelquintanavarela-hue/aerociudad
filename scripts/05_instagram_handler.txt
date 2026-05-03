@@ -1,0 +1,168 @@
+/**
+ * AEROCIUDAD - Instagram Handler
+ * Archivo: instagram_handler.gs
+ * Descripción: Publica posts automáticos en Instagram
+ */
+
+/**
+ * Publicar post en Instagram automáticamente
+ */
+function publishInstagramPost(triggerMessage) {
+  try {
+    console.log('📸 Publicando en Instagram...');
+    
+    // Generar contenido del post
+    const postContent = generatePostContent(triggerMessage);
+    const hashtags = generateHashtags(triggerMessage);
+    const caption = postContent + '\n\n' + hashtags;
+    
+    // Obtener imagen
+    const imageUrl = getRandomServiceImage(triggerMessage);
+    
+    // Usar Meta API
+    const url = `https://graph.instagram.com/v19.0/me/media`;
+    
+    const options = {
+      method: 'post',
+      headers: {
+        'Authorization': 'Bearer ' + CONFIG.META.ACCESS_TOKEN
+      },
+      payload: {
+        media_type: 'IMAGE',
+        image_url: imageUrl,
+        caption: caption
+      },
+      muteHttpExceptions: true
+    };
+    
+    // COMENTADO: Se activa cuando tengas Meta API configurada
+    // const response = UrlFetchApp.fetch(url, options);
+    // const result = JSON.parse(response.getContentText());
+    
+    console.log('✅ Post publicado (mock)');
+    console.log('Caption: ' + caption);
+    
+    // Guardar en Google Sheets
+    logInstagramPost({
+      fecha: new Date(),
+      caption: caption,
+      imagen_url: imageUrl,
+      estado: 'publicado'
+    });
+    
+  } catch(error) {
+    console.error('Error publicando Instagram: ' + error.message);
+  }
+}
+
+/**
+ * Generar contenido del post según servicio
+ */
+function generatePostContent(userMessage) {
+  const message = userMessage.toLowerCase();
+  
+  let content = '🚕 AEROCIUDAD - De ciudad a cielo ✈️\n\n';
+  
+  if (message.includes('transfer') || message.includes('aeropuerto')) {
+    content += '✈️ Nuevo cliente viajando a Santiago!\n¿Necesitas transfer cómodo y seguro? Te llevamos de ciudad a cielo 🚕\n\n✅ Disponible 24/7\n✅ Conductores certificados\n✅ Vehículos modernos';
+  } else if (message.includes('montaña') || message.includes('nieve')) {
+    content += '⛷️ ¡Adventure time!\n¿Soñando con la nieve? Te llevamos a Farellones y Valle Nevado 🏔️\n\n✅ Tours completos\n✅ Equipamiento incluido\n✅ Vistas espectaculares';
+  } else if (message.includes('viñedo') || message.includes('vino')) {
+    content += '🍷 ¡Enotour experience!\nRecorre los mejores viñedos de Viña del Mar y Valparaíso 🌄\n\n✅ Degustaciones incluidas\n✅ Guías expertos\n✅ Paisajes inolvidables';
+  } else {
+    content += 'Nuestros mejores servicios esperándote 🌟\n\n✅ Transfers\n✅ Tours de Montaña\n✅ Tours de Viñedos\n✅ Y mucho más!';
+  }
+  
+  return content;
+}
+
+/**
+ * Generar hashtags relevantes
+ */
+function generateHashtags(userMessage) {
+  const message = userMessage.toLowerCase();
+  let hashtags = '#AEROCIUDAD #DeciudadaCielo #Chile #Santiago';
+  
+  if (message.includes('transfer')) {
+    hashtags += ' #Transfer #AeropuertoTransfer #ViajesChile';
+  } else if (message.includes('montaña') || message.includes('nieve')) {
+    hashtags += ' #Montaña #Ski #ValleNevado #Chile4Seasons';
+  } else if (message.includes('viñedo') || message.includes('vino')) {
+    hashtags += ' #Viñedos #Enotourism #ViñadelMar #Valparaiso';
+  }
+  
+  hashtags += ' #TurismoChile #ViajerosPorChile #DeCiudadAlCielo';
+  
+  return hashtags;
+}
+
+/**
+ * Obtener imagen aleatoria según servicio
+ */
+function getRandomServiceImage(userMessage) {
+  // En producción, obtener de Google Drive
+  // Por ahora, usar URLs de placeholder
+  
+  const images = {
+    transfer: [
+      'https://via.placeholder.com/1080x1080/0066cc/ffffff?text=Transfer+Aeropuerto',
+      'https://via.placeholder.com/1080x1080/0066cc/ffffff?text=Viaja+Cómodo'
+    ],
+    montana: [
+      'https://via.placeholder.com/1080x1080/003d99/ffffff?text=Valle+Nevado',
+      'https://via.placeholder.com/1080x1080/003d99/ffffff?text=Tours+Montaña'
+    ],
+    vinedos: [
+      'https://via.placeholder.com/1080x1080/6600cc/ffffff?text=Enotours',
+      'https://via.placeholder.com/1080x1080/6600cc/ffffff?text=Viña+del+Mar'
+    ]
+  };
+  
+  const message = userMessage.toLowerCase();
+  let category = 'transfer';
+  
+  if (message.includes('montaña') || message.includes('nieve')) category = 'montana';
+  if (message.includes('viñedo') || message.includes('vino')) category = 'vinedos';
+  
+  const categoryImages = images[category];
+  return categoryImages[Math.floor(Math.random() * categoryImages.length)];
+}
+
+/**
+ * Guardar post en Google Sheets
+ */
+function logInstagramPost(data) {
+  try {
+    if (CONFIG.GOOGLE_SHEET_ID !== 'ACTUALIZAR_CON_SHEET_ID') {
+      // Crear sheet de Instagram posts si no existe
+      const sheet = SpreadsheetApp
+        .openById(CONFIG.GOOGLE_SHEET_ID)
+        .getSheetByName('Instagram_Posts') || 
+        SpreadsheetApp
+        .openById(CONFIG.GOOGLE_SHEET_ID)
+        .insertSheet('Instagram_Posts');
+      
+      const fila = [
+        data.fecha,
+        data.caption,
+        data.imagen_url,
+        data.estado
+      ];
+      
+      sheet.appendRow(fila);
+      console.log('✅ Post guardado en Sheets');
+    }
+  } catch(error) {
+    console.error('Error guardando post: ' + error.message);
+  }
+}
+
+/**
+ * Test: Publicar post de prueba
+ */
+function testInstagram() {
+  console.log('🧪 Testando Instagram...');
+  
+  const testMessage = 'Cliente nuevo! Viaje a Valle Nevado';
+  publishInstagramPost(testMessage);
+}

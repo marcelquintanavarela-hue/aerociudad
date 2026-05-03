@@ -1,0 +1,111 @@
+/**
+ * AEROCIUDAD - WhatsApp Handler
+ * Archivo: whatsapp_handler.gs
+ * Descripción: Envía respuestas automáticas por WhatsApp (Twilio)
+ */
+
+/**
+ * Enviar respuesta por WhatsApp
+ */
+function sendWhatsAppResponse(toNumber, userMessage) {
+  try {
+    console.log('📱 Enviando respuesta WhatsApp a: ' + toNumber);
+    
+    // Obtener template de respuesta
+    const respuesta = getWhatsAppTemplate(userMessage);
+    
+    // Usar Twilio API
+    const url = 'https://api.twilio.com/2010-04-01/Accounts/' + CONFIG.TWILIO.ACCOUNT_SID + '/Messages.json';
+    
+    const payload = {
+      From: CONFIG.TWILIO.WHATSAPP_FROM,
+      To: 'whatsapp:' + toNumber,
+      Body: respuesta
+    };
+    
+    const options = {
+      method: 'post',
+      headers: {
+        'Authorization': 'Basic ' + Utilities.base64Encode(CONFIG.TWILIO.ACCOUNT_SID + ':' + CONFIG.TWILIO.AUTH_TOKEN)
+      },
+      payload: payload,
+      muteHttpExceptions: true
+    };
+    
+    // COMENTADO: Se activa cuando tengas credenciales Twilio reales
+    // const response = UrlFetchApp.fetch(url, options);
+    // const result = JSON.parse(response.getContentText());
+    
+    console.log('✅ Respuesta enviada (mock)');
+    console.log('Mensaje: ' + respuesta);
+    
+  } catch(error) {
+    console.error('Error enviando WhatsApp: ' + error.message);
+  }
+}
+
+/**
+ * Obtener template de respuesta desde Google Sheets
+ */
+function getWhatsAppTemplate(userMessage) {
+  try {
+    // Obtener respuesta default
+    const defaultResponse = CONFIG.TEMPLATES.WELCOME_MESSAGE.ES;
+    
+    // Si tiene credenciales de Sheets, buscar template personalizado
+    if (CONFIG.GOOGLE_SHEET_ID !== 'ACTUALIZAR_CON_SHEET_ID') {
+      const sheet = SpreadsheetApp
+        .openById(CONFIG.GOOGLE_SHEET_ID)
+        .getSheetByName(CONFIG.SHEET_NAMES.RESPUESTAS);
+      
+      const data = sheet.getDataRange().getValues();
+      
+      // Buscar respuesta según palabras clave
+      for (let i = 1; i < data.length; i++) {
+        const palabrasClave = data[i][0].toLowerCase().split(',');
+        if (palabrasClave.some(palabra => userMessage.toLowerCase().includes(palabra))) {
+          return data[i][1]; // Retornar respuesta personalizada
+        }
+      }
+    }
+    
+    return defaultResponse;
+    
+  } catch(error) {
+    console.error('Error obteniendo template: ' + error.message);
+    return CONFIG.TEMPLATES.WELCOME_MESSAGE.ES;
+  }
+}
+
+/**
+ * Enviar Excel de tarifas por WhatsApp
+ */
+function sendTariffsByWhatsApp(toNumber) {
+  try {
+    console.log('📊 Enviando tarifas a: ' + toNumber);
+    
+    // Nota: Twilio no permite enviar archivos directamente
+    // Alternativa: Enviar link a Google Drive o crear PDF
+    
+    const mensaje = 'Aquí están nuestras tarifas: https://drive.google.com/file/d/TARIFF_FILE_ID/view?usp=sharing';
+    
+    sendWhatsAppResponse(toNumber, mensaje);
+    
+    console.log('✅ Link de tarifas enviado');
+    
+  } catch(error) {
+    console.error('Error enviando tarifas: ' + error.message);
+  }
+}
+
+/**
+ * Test: Enviar WhatsApp de prueba
+ */
+function testWhatsApp() {
+  console.log('🧪 Testando WhatsApp...');
+  
+  const testMessage = 'Hola, quiero información sobre tours a montaña';
+  const testNumber = '56986615708';
+  
+  sendWhatsAppResponse(testNumber, testMessage);
+}

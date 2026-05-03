@@ -1,0 +1,218 @@
+/**
+ * AEROCIUDAD - Main Webhook Handler
+ * Archivo: main_webhook.gs (Code.gs)
+ * Descripción: Recibe webhooks de WhatsApp, Formularios, Instagram
+ */
+
+/**
+ * Función principal: Recibe POST requests
+ * Endpoint: https://script.google.com/macros/d/{ID}/usercopy
+ */
+function doPost(e) {
+  try {
+    console.log('📨 Webhook recibido');
+    console.log('Payload: ' + JSON.stringify(e));
+    
+    const requestBody = e.postData.contents;
+    const data = JSON.parse(requestBody);
+    
+    // Identificar origen de la consulta
+    const source = identifySource(data);
+    console.log('📍 Origen: ' + source);
+    
+    // Procesar según origen
+    switch(source) {
+      case 'WHATSAPP':
+        processWhatsAppMessage(data);
+        break;
+      
+      case 'GOOGLE_FORM':
+        processGoogleFormSubmission(data);
+        break;
+      
+      case 'INSTAGRAM':
+        processInstagramMessage(data);
+        break;
+      
+      default:
+        console.log('⚠️ Origen desconocido: ' + source);
+    }
+    
+    return ContentService.createTextOutput(JSON.stringify({
+      status: 'success',
+      message: 'Consulta recibida y procesada'
+    })).setMimeType(ContentService.MimeType.JSON);
+    
+  } catch(error) {
+    console.error('❌ Error en webhook: ' + error.message);
+    return ContentService.createTextOutput(JSON.stringify({
+      status: 'error',
+      message: error.message
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+/**
+ * Identificar de dónde viene la consulta
+ */
+function identifySource(data) {
+  if (data.messages) return 'WHATSAPP';
+  if (data.entry && data.entry[0].changes) return 'INSTAGRAM';
+  if (data.form_response) return 'GOOGLE_FORM';
+  if (data.from && data.text) return 'WHATSAPP';
+  return 'UNKNOWN';
+}
+
+/**
+ * Procesar mensaje de WhatsApp
+ */
+function processWhatsAppMessage(data) {
+  try {
+    console.log('💬 Procesando WhatsApp...');
+    
+    const message = data.messages[0];
+    const phoneNumber = message.from;
+    const messageText = message.text?.body || '';
+    
+    console.log(`📱 De: ${phoneNumber}`);
+    console.log(`💭 Mensaje: ${messageText}`);
+    
+    // Guardar en Google Sheets
+    logConsulta({
+      fecha: new Date(),
+      canal: 'WhatsApp',
+      telefono: phoneNumber,
+      mensaje: messageText,
+      estado: 'pendiente'
+    });
+    
+    // Enviar respuesta automática
+    sendWhatsAppResponse(phoneNumber, messageText);
+    
+    // Enviar email con tarifas
+    sendEmailWithTariffs(phoneNumber);
+    
+    // Publicar en Instagram (si es cliente nuevo)
+    publishInstagramPost(messageText);
+    
+  } catch(error) {
+    console.error('Error procesando WhatsApp: ' + error.message);
+  }
+}
+
+/**
+ * Procesar envío de Google Form
+ */
+function processGoogleFormSubmission(data) {
+  try {
+    console.log('📝 Procesando Google Form...');
+    
+    const responses = data.form_response.answers;
+    const cliente = {
+      nombre: responses[0].text,
+      email: responses[1].email,
+      telefono: responses[2].text,
+      servicio: responses[3].choice,
+      mensaje: responses[4].text
+    };
+    
+    console.log(`✉️ De: ${cliente.email}`);
+    console.log(`🎯 Servicio: ${cliente.servicio}`);
+    
+    // Guardar en Google Sheets
+    logConsulta({
+      fecha: new Date(),
+      canal: 'Google Form',
+      nombre: cliente.nombre,
+      email: cliente.email,
+      telefono: cliente.telefono,
+      servicio: cliente.servicio,
+      mensaje: cliente.mensaje,
+      estado: 'pendiente'
+    });
+    
+    // Enviar email
+    sendEmailWithTariffs(cliente.email);
+    
+    // Enviar WhatsApp (si tiene número)
+    if (cliente.telefono) {
+      sendWhatsAppResponse(cliente.telefono, `Recibimos tu consulta sobre ${cliente.servicio}`);
+    }
+    
+  } catch(error) {
+    console.error('Error procesando Google Form: ' + error.message);
+  }
+}
+
+/**
+ * Procesar mensaje de Instagram
+ */
+function processInstagramMessage(data) {
+  try {
+    console.log('📸 Procesando Instagram...');
+    
+    const message = data.entry[0].messaging[0];
+    const userId = message.sender.id;
+    const messageText = message.message?.text || '';
+    
+    console.log(`👤 De usuario: ${userId}`);
+    console.log(`💭 Mensaje: ${messageText}`);
+    
+    // Guardar en Google Sheets
+    logConsulta({
+      fecha: new Date(),
+      canal: 'Instagram',
+      usuario_id: userId,
+      mensaje: messageText,
+      estado: 'pendiente'
+    });
+    
+    // Enviar respuesta automática
+    sendInstagramResponse(userId, messageText);
+    
+  } catch(error) {
+    console.error('Error procesando Instagram: ' + error.message);
+  }
+}
+
+/**
+ * Guardar consulta en Google Sheets
+ */
+function logConsulta(data) {
+  try {
+    const sheet = SpreadsheetApp
+      .openById(CONFIG.GOOGLE_SHEET_ID)
+      .getSheetByName(CONFIG.SHEET_NAMES.CONSULTAS);
+    
+    const fila = [
+      data.fecha,
+      data.canal,
+      data.nombre || data.telefono || data.usuario_id || '',
+      data.email || data.telefono || '',
+      data.servicio || '',
+      data.mensaje || '',
+      data.estado || 'nuevo'
+    ];
+    
+    sheet.appendRow(fila);
+    console.log('✅ Consulta guardada en Sheets');
+    
+  } catch(error) {
+    console.error('Error guardando en Sheets: ' + error.message);
+  }
+}
+
+/**
+ * Test: Probar webhook
+ */
+function testWebhook() {
+  const mockData = {
+    messages: [{
+      from: '56986615708',
+      text: { body: 'Hola, quiero un transfer' }
+    }]
+  };
+  
+  console.log('🧪 Testando webhook...');
+  processWhatsAppMessage(mockData);
+}

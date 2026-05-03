@@ -1,0 +1,134 @@
+/**
+ * AEROCIUDAD - Email Handler
+ * Archivo: email_handler.gs
+ * Descripción: Envía emails automáticos con tarifas
+ */
+
+/**
+ * Enviar email con tarifas
+ */
+function sendEmailWithTariffs(recipientEmail) {
+  try {
+    console.log('📧 Enviando email a: ' + recipientEmail);
+    
+    const subject = 'AEROCIUDAD - Nuestras Tarifas y Servicios ✈️';
+    const htmlBody = getEmailTemplate();
+    const attachments = getTariffAttachment();
+    
+    const options = {
+      name: CONFIG.GMAIL.FROM_NAME,
+      replyTo: CONFIG.GMAIL.REPLY_TO
+    };
+    
+    // COMENTADO: Se activa cuando tengas acceso total a Gmail
+    // GmailApp.sendEmail(recipientEmail, subject, '', {
+    //   htmlBody: htmlBody,
+    //   attachments: attachments,
+    //   ...options
+    // });
+    
+    console.log('✅ Email enviado (mock)');
+    
+  } catch(error) {
+    console.error('Error enviando email: ' + error.message);
+  }
+}
+
+/**
+ * Generar template de email HTML
+ */
+function getEmailTemplate() {
+  const html = `
+    <html>
+      <head>
+        <style>
+          body { font-family: Arial, sans-serif; color: #333; }
+          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+          .header { background: #0066cc; color: white; padding: 20px; text-align: center; border-radius: 5px; }
+          .header h1 { margin: 0; }
+          .section { margin: 20px 0; padding: 15px; background: #f5f5f5; border-left: 4px solid #0066cc; }
+          .section h2 { color: #0066cc; margin-top: 0; }
+          table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+          table th, table td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+          table th { background: #0066cc; color: white; }
+          .footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; text-align: center; font-size: 12px; color: #666; }
+          .cta-button { display: inline-block; background: #0066cc; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin: 10px 0; }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <div class="header">
+            <h1>✈️ AEROCIUDAD</h1>
+            <p>De ciudad a cielo</p>
+          </div>
+          
+          <div class="section">
+            <h2>¡Gracias por tu interés!</h2>
+            <p>Aquí están nuestros servicios y tarifas. Te adjuntamos un archivo con todos los detalles.</p>
+          </div>
+          
+          <div class="section">
+            <h2>Nuestros Servicios</h2>
+            <ul>
+              <li><strong>Transfers Aeropuerto:</strong> Transporte cómodo desde/hacia el aeropuerto</li>
+              <li><strong>Tours Montaña:</strong> Viajes a Farellones, Valle Nevado y más</li>
+              <li><strong>Tours Viñedos:</strong> Recorridos por Viña del Mar y Valparaíso</li>
+              <li><strong>Transportes Especiales:</strong> Grupos, eventos, corporativo</li>
+            </ul>
+          </div>
+          
+          <div class="section">
+            <h2>Contáctanos</h2>
+            <p>
+              <strong>WhatsApp:</strong> <a href="https://wa.me/56986615708">+56 9 8666 1570 8</a><br>
+              <strong>Email:</strong> <a href="mailto:aerociudad3100@gmail.com">aerociudad3100@gmail.com</a><br>
+              <strong>Instagram:</strong> <a href="https://instagram.com/dyvtour">@dyvtour</a>
+            </p>
+            <a href="https://wa.me/56986615708?text=Hola%20AEROCIUDAD%20quiero%20una%20cotización" class="cta-button">
+              📱 Escribe por WhatsApp
+            </a>
+          </div>
+          
+          <div class="footer">
+            <p>© 2024 AEROCIUDAD - Todos los derechos reservados</p>
+            <p>Transportes & Tours Profesionales en Chile</p>
+          </div>
+        </div>
+      </body>
+    </html>
+  `;
+  return html;
+}
+
+/**
+ * Obtener adjunto de tarifas (Excel)
+ */
+function getTariffAttachment() {
+  try {
+    // Si tienes Google Sheet con tarifas
+    if (CONFIG.GOOGLE_SHEET_ID !== 'ACTUALIZAR_CON_SHEET_ID') {
+      const spreadsheet = SpreadsheetApp.openById(CONFIG.GOOGLE_SHEET_ID);
+      const sheet = spreadsheet.getSheetByName(CONFIG.SHEET_NAMES.TARIFAS);
+      
+      // Obtener PDF de la hoja
+      const pdfBlob = sheet.getParent().getPdf();
+      return [pdfBlob];
+    }
+    
+    return [];
+    
+  } catch(error) {
+    console.error('Error obteniendo tarifas: ' + error.message);
+    return [];
+  }
+}
+
+/**
+ * Test: Enviar email de prueba
+ */
+function testEmail() {
+  console.log('🧪 Testando Email...');
+  
+  const testEmail = 'test@example.com';
+  sendEmailWithTariffs(testEmail);
+}
